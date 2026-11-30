@@ -313,7 +313,7 @@ def check_ubuntu_password_sequence(user):
         return "first-new-password"
 
     with replace(user, must_be_root=lambda: None,
-                 box_check=types.SimpleNamespace(choose_box=lambda: 1, run_checks=lambda *args: True),
+                 box_check=types.SimpleNamespace(choose_box=lambda: 2, run_checks=lambda *args: True),
                  change_ubuntu_password=fake_change,
                  setup_box=lambda: stages.append(("setup", None)) or ("test", "test", [], [])):
         user.main()
@@ -328,7 +328,7 @@ def check_ubuntu_password_sequence(user):
         raise RuntimeError("simulated setup failure")
 
     with replace(user, must_be_root=lambda: None,
-                 box_check=types.SimpleNamespace(choose_box=lambda: 1, run_checks=lambda *args: True),
+                 box_check=types.SimpleNamespace(choose_box=lambda: 2, run_checks=lambda *args: True),
                  change_ubuntu_password=fake_change, setup_box=broken_setup):
         try:
             user.main()

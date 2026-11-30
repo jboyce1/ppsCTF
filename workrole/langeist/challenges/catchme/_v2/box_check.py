@@ -26,14 +26,12 @@ def peer_ip(prompt):
             print("Enter the VM's IPv4 address.")
 
 
-def check_service(ip, service, port, entry=False):
+def check_service(ip, service, port):
     with socket.create_connection((ip, int(port)), timeout=4) as conn:
         conn.settimeout(4)
         prefix = {"ssh": b"SSH-", "ftp": b"220"}.get(service)
         if prefix and not conn.makefile("rb").readline(512).startswith(prefix):
             raise ValueError(f"unexpected {service} greeting")
-        if entry:
-            conn.sendall(b"SSH-2.0-CatchMeEntryTest\r\n")
 
 
 PREFIX = b"CATCHME-CHECK-"
@@ -170,12 +168,9 @@ def run_checks(box, services, username, password):
         addresses = [ip for ip in addresses if "." in ip and ":" not in ip]
         ip = addresses[0] if len(addresses) == 1 else peer_ip("This box's range IPv4: ")
         print(f"Box 5 login line for Box 4:\n{ip} {username} {password}")
-    else:
-        label = "Entry capture VM" if box == 1 else f"Box {box-1}"
-        ip = peer_ip(f"{label} IPv4: ")
-        if box == 1:
-            check(f"SSH greeting and entry marker sent to {ip}:22", check_service, ip, "ssh", 22, True)
-        elif box == 2:
+    elif box != 1:
+        ip = peer_ip(f"Box {box-1} IPv4: ")
+        if box == 2:
             check(f"ICMP echo reply from {ip}", ping, ip)
         else:
             check(f"{'TCP/9001' if box == 3 else 'UDP/9002'} acknowledged by {ip}", exchange, box-1, ip)

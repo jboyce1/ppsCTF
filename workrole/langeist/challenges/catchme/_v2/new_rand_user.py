@@ -440,6 +440,9 @@ def main():
     finally:
         change_ubuntu_password("again at the end of box setup", first_password)
     print(f"Box {box} username: {username}   Password: {password}")
+    if box == 1:
+        from entry_clue import send_clue
+        send_clue(username, password)
     if errors or not passed:
         raise SystemExit("One or more checks failed. See FAIL above.")
 
