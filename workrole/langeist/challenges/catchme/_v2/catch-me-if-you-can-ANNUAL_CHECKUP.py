@@ -4,10 +4,11 @@
 Run from any directory with:
     python3 catch-me-if-you-can-ANNUAL_CHECKUP.py
 
-On each prepared Ubuntu VM, start live mode with the same five IPs in box order:
-    sudo python3 catch-me-if-you-can-ANNUAL_CHECKUP.py --live --box 1 --ips IP1,IP2,IP3,IP4,IP5
+On each prepared Ubuntu VM, start live mode with:
+    sudo python3 catch-me-if-you-can-ANNUAL_CHECKUP.py --live
 
-Use the VM's own number for --box. Start all five within the live window.
+Enter this VM's box number and the same five IPs in box order when prompted.
+Start all five within the live window.
 
 The default mode is local and read-only. Live mode sends tagged packets and
 temporarily uploads then removes an SFTP test file on Box 5. Both modes collect
@@ -143,6 +144,7 @@ def check_archive():
                    for item in bundle.getmembers() if item.isfile()}
         required = {path.name for path in HERE.glob("*.py")}
         required.add("catchme_instructions.txt")
+        required.add("TEACHER_WALKTHROUGH.txt")
         absent = sorted(required - members.keys())
         changed = sorted(name for name in required & members.keys()
                          if bundle.extractfile(members[name]).read() != (HERE / name).read_bytes())
@@ -1052,10 +1054,12 @@ def live_send(box, ips, marker):
 
 def live_main(args):
     main(show_results=False)
-    if args.box is None or not args.ips:
-        RESULTS.append(("FAIL", "Live arguments", "use --box 1..5 and --ips IP1,IP2,IP3,IP4,IP5"))
-        return report_results()
     try:
+        if args.box is None:
+            args.box = int(input("This VM's box number (1-5): ").strip())
+        if not args.ips:
+            args.ips = input("Five VM IPs in Box 1-5 order, separated by commas: ").strip()
+        require(args.box in range(1, 6), "box number must be 1 through 5")
         ips = [str(ipaddress.ip_address(item.strip())) for item in args.ips.split(",")]
         require(len(ips) == 5 and len(set(ips)) == 5,
                 "--ips needs five different IPv4 addresses in box order")
@@ -1153,8 +1157,8 @@ if __name__ == "__main__":
     parser.add_argument("--live", action="store_true",
                         help="run tagged probes on the five actual Ubuntu VMs")
     parser.add_argument("--box", type=int, choices=range(1, 6),
-                        help="this VM's box number (1 through 5)")
-    parser.add_argument("--ips", help="five VM IPs in box order, separated by commas")
+                        help="this VM's box number (prompted if omitted)")
+    parser.add_argument("--ips", help="five VM IPs in box order (prompted if omitted)")
     parser.add_argument("--duration", type=int, default=180,
                         help="seconds to exchange probes; default 180")
     parser.add_argument("--users-log", default="users.txt",
