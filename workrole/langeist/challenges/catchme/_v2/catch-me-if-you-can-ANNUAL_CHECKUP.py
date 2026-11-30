@@ -264,12 +264,29 @@ def check_ubuntu_password_change(user):
                  subprocess=types.SimpleNamespace(run=lambda *a, **k:
                                                    (_ for _ in ()).throw(AssertionError(
                                                        "default password reached chpasswd")))):
+        output = io.StringIO()
         try:
-            user.change_ubuntu_password("before setup")
+            with contextlib.redirect_stdout(output):
+                user.change_ubuntu_password("before setup")
         except SystemExit:
             pass
         else:
             raise AssertionError("default password was accepted")
+    require("default ubuntu password" in output.getvalue(),
+            "default-password rejection did not explain the actual reason")
+
+    repeated = iter(["first-new-pass", "first-new-pass"])
+    with replace(user,
+                 ubuntu_password_hash=lambda: "old-hash",
+                 getpass=types.SimpleNamespace(getpass=lambda prompt: next(repeated)),
+                 subprocess=types.SimpleNamespace(run=lambda *a, **k:
+                                                   (_ for _ in ()).throw(AssertionError(
+                                                       "confirmation called chpasswd")))):
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            value = user.change_ubuntu_password("after setup", "first-new-pass")
+    require(value == "first-new-pass" and "keeping it" in output.getvalue(),
+            "reusing the first password was rejected")
 
 
 def check_ubuntu_hash_lookup(user):
@@ -291,8 +308,8 @@ def check_ubuntu_hash_lookup(user):
 def check_ubuntu_password_sequence(user):
     stages = []
 
-    def fake_change(stage, previous_password=None):
-        stages.append((stage, previous_password))
+    def fake_change(stage, current_password=None):
+        stages.append((stage, current_password))
         return "first-new-password"
 
     with replace(user, must_be_root=lambda: None,

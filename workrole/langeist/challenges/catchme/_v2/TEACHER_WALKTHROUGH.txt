@@ -16,10 +16,10 @@ cd _v2
 Set up this box:
 sudo python3 new_rand_user.py
 
-Enter a new ubuntu password when prompted at the beginning and a different one
-when prompted at the end. The generated account password and flag print in the
-terminal and are recorded in users.txt. Record this box's IP and generated
-username/password before moving to the next box.
+Enter an ubuntu password when prompted at the beginning and confirm it again
+at the end. You may use the same password both times. The generated account
+password and flag print in the terminal and are recorded in users.txt. Record
+this box's IP, generated username, and password before moving to the next box.
 
 BOX 2 ONLY
 

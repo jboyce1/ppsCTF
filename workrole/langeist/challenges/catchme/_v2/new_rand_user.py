@@ -111,21 +111,28 @@ def ubuntu_password_hash():
     return result.stdout.split(":", 2)[1]
 
 
-def change_ubuntu_password(stage, previous_password=None):
-    """Require a fresh ubuntu password; reject the known classroom default."""
+def change_ubuntu_password(stage, current_password=None):
+    """Set and confirm the ubuntu password; reject the known classroom default."""
     old_hash = ubuntu_password_hash()
     print(f"\n[required] Change the ubuntu password {stage}.")
     for attempt in range(3):
-        new_password = getpass.getpass("New ubuntu password: ")
-        confirmation = getpass.getpass("Confirm new ubuntu password: ")
+        new_password = getpass.getpass("Ubuntu password: ")
+        confirmation = getpass.getpass("Confirm ubuntu password: ")
         if new_password != confirmation:
             print("Passwords did not match. Try again.")
             continue
-        if (not new_password or new_password.lower() == "password"
-                or new_password == previous_password
-                or ":" in new_password or "\n" in new_password):
-            print("Choose a different password; the default 'password' is not allowed.")
+        if not new_password:
+            print("Password cannot be blank. Try again.")
             continue
+        if new_password.lower() == "password":
+            print("The default ubuntu password 'password' is not allowed. Try again.")
+            continue
+        if ":" in new_password or "\n" in new_password:
+            print("Password cannot contain a colon or line break. Try again.")
+            continue
+        if new_password == current_password:
+            print("[ok] ubuntu password confirmed; keeping it.")
+            return new_password
         result = subprocess.run(
             ["chpasswd"], input=f"ubuntu:{new_password}\n", text=True,
             capture_output=True, check=False
