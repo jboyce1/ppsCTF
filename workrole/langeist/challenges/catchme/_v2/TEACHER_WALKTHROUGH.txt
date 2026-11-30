@@ -1,50 +1,13 @@
-CATCH ME V2 — TEACHER WALKTHROUGH
+Catch Me live setup and test
 
-Start five Ubuntu VMs. Record their current IPs in Box 1 through Box 5 order.
+Visit boxes in this order: 5, 1, 2, 3, 4. On each Ubuntu VM paste once:
 
-ON EACH UBUNTU VM
+wget -O catchme_v2.tar.gz https://raw.githubusercontent.com/jboyce1/ppsCTF/main/workrole/langeist/challenges/catchme/_v2/catchme_v2.tar.gz && tar -xzf catchme_v2.tar.gz && cd _v2 && sudo python3 new_rand_user.py
 
-Download the published V2 archive:
-wget -O catchme_v2.tar.gz https://raw.githubusercontent.com/jboyce1/ppsCTF/main/workrole/langeist/challenges/catchme/_v2/catchme_v2.tar.gz
+Select the box number. Use the same ubuntu password at both prompts if you wish.
+Box 5 prints one login line. Keep it for Box 4.
+Box 1 asks for the entry capture VM's IP. Boxes 2–4 ask for the preceding box's IP.
+Box 4 also asks for the Box 5 login line to check the SFTP upload.
+Read PASS or FAIL and the generated login before leaving each VM.
 
-Extract it:
-tar -xzf catchme_v2.tar.gz
-
-Enter the folder:
-cd _v2
-
-Set up this box:
-sudo python3 new_rand_user.py
-
-Enter an ubuntu password when prompted at the beginning and confirm it again
-at the end. You may use the same password both times. The generated account
-password and flag print in the terminal and are recorded in users.txt. Record
-this box's IP, generated username, and password before moving to the next box.
-
-BOX 2 ONLY
-
-Install the ICMP sender dependency:
-sudo apt install -y python3-scapy
-
-BOX 4 ONLY
-
-Install the suggestion box dependency:
-sudo apt install -y python3-paramiko
-
-Set the Box 5 connection in the suggestion script:
-nano ppsCTFsuggestion_easy.py
-
-Set DEST_HOST to Box 5's IP, DEST_USER and DEST_PASS to Box 5's generated
-username/password, and DEST_DIR to /home/BOX5_USERNAME/Desktop/Suggestions.
-
-LIVE CHECK — ON ALL FIVE UBUNTU VMS
-
-After all five boxes are set up, start this command on each VM within three
-minutes of starting the first one:
-sudo python3 catch-me-if-you-can-ANNUAL_CHECKUP.py --live
-
-When prompted, enter this VM's box number (1-5). Then enter the same five
-current IPs in Box 1-5 order, separated by commas. Leave the checkup running
-until it prints the full PASS/FAIL report. The LIVE lines show the actual
-network results; the other FAIL lines identify lesson files still needing
-annual values or fixes.
+The live checks send test markers. Student-side Wireshark capture is a separate observation.

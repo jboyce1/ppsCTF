@@ -4,6 +4,7 @@ import pwd
 import random
 import subprocess
 import getpass
+import box_check
 from pathlib import Path
 from datetime import datetime
 
@@ -175,7 +176,7 @@ def write_desktop_file(username, filename, content, mode="0644"):
     desktop = ensure_desktop(username)
     target = desktop / filename
     target.write_text(content, encoding="utf-8")
-    run(["chown", f"{username}:{username}", str(target)])
+    run(["chown", f"{username}:{username}", str(desktop), str(target)])
     run(["chmod", mode, str(target)])
     return str(target)
 
@@ -358,20 +359,20 @@ def setup_box():
 
     # Service setup
     services = []  # list of tuples (service, port)
-    if CFG.get("ssh"):
-        ssh_port = resolve_port(CFG.get("ssh_port", "22"))
-        setup_ssh(ssh_port)
-        services.append(("ssh", ssh_port))
-
-    if CFG.get("ftp"):
-        ftp_port = resolve_port(CFG.get("ftp_port", "21"))
-        setup_ftp(ftp_port, bool(CFG.get("ftp_anon", False)))
-        services.append(("ftp", ftp_port))
-
-    if CFG.get("telnet"):
-        tel_port = resolve_port(CFG.get("telnet_c2_port", "23"))
-        setup_telnet(tel_port)
-        services.append(("telnet", tel_port))
+    setup_errors = []
+    for service, key, configure in (
+        ("ssh", "ssh_port", setup_ssh),
+        ("ftp", "ftp_port", lambda port: setup_ftp(port, CFG["ftp_anon"])),
+        ("telnet", "telnet_c2_port", setup_telnet),
+    ):
+        if CFG.get(service):
+            port = resolve_port(CFG[key])
+            services.append((service, port))
+            try:
+                configure(port)
+            except (OSError, subprocess.SubprocessError, SystemExit) as exc:
+                setup_errors.append(service)
+                print(f"FAIL  {service} setup: {exc}")
 
     # Pick one service to “name” the flag (or create multiple flags if you want)
     # Here: create ONE flag using the first enabled service.
@@ -425,23 +426,22 @@ def setup_box():
     print(f"Flag file:{flag_path}")
     print(f"Log:      {Path(CFG['users_log']).resolve()}")
     print("==============================\n")
-    print("[*] Student examples:")
-    for svc, prt in services:
-        if svc == "ssh":
-            print(f"    ssh {username}@<box-ip> -p {prt}")
-        elif svc == "ftp":
-            print(f"    ftp <box-ip> {prt}   (client-dependent; many use ftp -p <port>)")
-        elif svc == "telnet":
-            print(f"    telnet <box-ip> {prt}")
+    return username, password, services, setup_errors
 
 
 def main():
     must_be_root()
+    box = box_check.choose_box()
+    CFG["BOX_VALUE"] = str(box)
     first_password = change_ubuntu_password("before box setup")
     try:
-        setup_box()
+        username, password, services, errors = setup_box()
+        passed = box_check.run_checks(box, services, username, password)
     finally:
         change_ubuntu_password("again at the end of box setup", first_password)
+    print(f"Box {box} username: {username}   Password: {password}")
+    if errors or not passed:
+        raise SystemExit("One or more checks failed. See FAIL above.")
 
 if __name__ == "__main__":
     main()
