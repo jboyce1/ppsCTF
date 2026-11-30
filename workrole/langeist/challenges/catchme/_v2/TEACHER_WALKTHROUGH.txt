@@ -1,0 +1,18 @@
+Catch Me live setup and test
+
+On Kali, start Wireshark on the range interface and open a terminal listener:
+nc -lvnp 9001
+
+Visit boxes in this order: 5, 1, 2, 3, 4. On each Ubuntu VM paste once:
+
+wget -O catchme_v2.tar.gz https://raw.githubusercontent.com/jboyce1/ppsCTF/main/workrole/langeist/challenges/catchme/_v2/catchme_v2.tar.gz && tar -xzf catchme_v2.tar.gz && cd _v2 && sudo python3 new_rand_user.py
+
+Select the box number. Use the same ubuntu password at both prompts if you wish.
+Box 5 prints one login line. Keep it for Box 4.
+Box 1 asks for Kali's IP. Leave that terminal running. Boxes 2–4 ask for the preceding box's IP.
+Box 4 also asks for the Box 5 login line to check the SFTP upload.
+Read PASS or FAIL and the generated login before leaving each VM.
+
+Box 1 sends its generated login as plain text to Kali every 10 seconds.
+When Kali prints the login twice, open Wireshark and select a TCP/9001 packet.
+Right-click > Follow > TCP Stream. The stream shows Host, Username, and Password.

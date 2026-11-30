@@ -1,0 +1,10 @@
+On Kali, start Wireshark on the range interface and leave this listener open:
+nc -lvnp 9001
+
+Visit Ubuntu boxes 1 through 5 in order. Paste once on each:
+wget -O catchme.py https://raw.githubusercontent.com/jboyce1/ppsCTF/main/workrole/langeist/challenges/catchme/_v3/catchme.py && sudo python3 catchme.py
+
+Enter the box number, the ubuntu password, then the destination IPv4.
+Box 1 sends to Kali. Each later box sends to the preceding Ubuntu box.
+Every ten seconds the receiver sees the next login. Keep the flag on its box.
+The setup terminal and CatchMe-Box-N.txt on your Desktop show the teacher notes.

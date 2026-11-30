@@ -1,6 +1,6 @@
 /* Explicit Eastern-time offsets in season.json keep selection independent of the viewer's timezone. */
 function selectSession(events, now) {
-  const sessions = events.filter(event => event.kind !== 'break');
+  const sessions = events.filter(event => event.kind !== 'break' && event.kind !== 'cancelled');
   const active = sessions.filter(event => Date.parse(event.start) <= now && now < Date.parse(event.end));
   const current = active.find(event => event.kind === 'meeting') || active[0];
   if (current) return { event: current, status: current.kind === 'meeting' ? 'Ongoing now' : current.kind === 'window' ? 'Competition window open' : 'Today · Time to be announced' };
