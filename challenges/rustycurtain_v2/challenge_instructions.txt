@@ -7,6 +7,7 @@ sudo git clone https://github.com/jboyce1/ppsCTF.git /root/ppsCTF
 
 2. Run the setup:
 sudo python3 /root/ppsCTF/challenges/rustycurtain_v2/deploy_rustycurtain_1.py
+sudo python3 /root/ppsCTF/challenges/rustycurtain_v2/deploy_rustycurtain_kali_1.py
 
 At the first prompt, set a new private password for the ubuntu account.
 Setup stops if the password change fails.
@@ -20,6 +21,8 @@ sudo git clone https://github.com/jboyce1/ppsCTF.git /root/ppsCTF
 
 2. Run the setup:
 sudo python3 /root/ppsCTF/challenges/rustycurtain_v2/deploy_rustycurtain_2.py
+sudo python3 /root/ppsCTF/challenges/rustycurtain_v2/deploy_rustycurtain_kali_1.py
+
 
 At the first prompt, set a new private password for the ubuntu account.
 Setup stops if the password change fails.
