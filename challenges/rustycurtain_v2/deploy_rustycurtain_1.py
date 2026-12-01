@@ -216,7 +216,7 @@ def set_or_append_config_line(lines, key, value):
 # -----------------------------------------------------------------------------
 def configure_vsftpd_anonymous():
     logging.info("Installing/configuring vsftpd (anonymous read-only FTP)...")
-    run_command(["apt-get", "update"])
+#   run_command(["apt-get", "update"])
     run_command(["apt-get", "-y", "install", "vsftpd"])
 
     conf = "/etc/vsftpd.conf"
@@ -252,7 +252,7 @@ def configure_vsftpd_anonymous():
 
 def configure_telnet_xinetd():
     logging.info("Installing/configuring telnet via xinetd...")
-    run_command(["apt-get", "update"])
+#    run_command(["apt-get", "update"])
     run_command(["apt-get", "-y", "install", "xinetd", "telnetd"])
 
     telnet_conf = "/etc/xinetd.d/telnet"
@@ -279,7 +279,7 @@ service telnet
 
 def configure_ssh_password_auth_and_disable_root_login():
     logging.info("Installing/configuring OpenSSH (password auth on, root SSH disabled)...")
-    run_command(["apt-get", "update"])
+#    run_command(["apt-get", "update"])
     run_command(["apt-get", "-y", "install", "openssh-server"])
 
     conf = "/etc/ssh/sshd_config"
