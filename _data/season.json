@@ -217,7 +217,7 @@
   },
   {
     "id": "session-12-03",
-    "title": "MALchemist",
+    "title": "LANgeist",
     "description": "",
     "date": "Thu, Dec 3",
     "time": "7–9 PM ET · Virtual",
@@ -226,21 +226,26 @@
     "kind": "meeting",
     "links": [
       {
-        "label": "MALchemist",
-        "url": "/workrole/malchemist/MALchemist"
+        "label": "LANgeist",
+        "url": "/workrole/langeist/LANgeist-move"
       }
     ]
   },
   {
     "id": "session-12-08",
-    "title": "Mini-Challenge",
+    "title": "MALchemist",
     "description": "",
     "date": "Tue, Dec 8",
     "time": "7–9 PM ET · Virtual",
     "start": "2026-12-08T19:00:00-05:00",
     "end": "2026-12-08T21:00:00-05:00",
     "kind": "meeting",
-    "links": []
+    "links": [
+      {
+        "label": "MALchemist",
+        "url": "/workrole/malchemist/MALchemist"
+      }
+    ]
   },
   {
     "id": "session-12-10",
@@ -260,8 +265,8 @@
   },
   {
     "id": "session-12-12",
-    "title": "Full-Environment Lab",
-    "description": "Multi-role practice and competition preparation",
+    "title": "Mini-Challenge: Cyberbully",
+    "description": "",
     "date": "Sat, Dec 12",
     "time": "Time to be announced",
     "start": "2026-12-12T00:00:00-05:00",
@@ -287,29 +292,24 @@
   },
   {
     "id": "session-12-17",
-    "title": "Cyberus",
-    "description": "Tournament overview",
+    "title": "Mini-Challenge (Online)",
+    "description": "",
     "date": "Thu, Dec 17",
     "time": "7–9 PM ET · Virtual",
     "start": "2026-12-17T19:00:00-05:00",
     "end": "2026-12-17T21:00:00-05:00",
     "kind": "meeting",
-    "links": [
-      {
-        "label": "Cyberus",
-        "url": "/workrole/cyberus/cyberus"
-      }
-    ]
+    "links": []
   },
   {
     "id": "session-12-19",
-    "title": "Optional Open Range / Technical Check",
+    "title": "No session — Cyberus postponed",
     "description": "",
     "date": "Sat, Dec 19",
-    "time": "Time to be announced",
+    "time": "No meeting",
     "start": "2026-12-19T00:00:00-05:00",
     "end": "2026-12-20T00:00:00-05:00",
-    "kind": "event",
+    "kind": "cancelled",
     "links": []
   },
   {
