@@ -210,3 +210,149 @@ Look on Kali for the **Lifeguard Alert!** window. The monitor checks Ubuntu’s 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/GjSZiXmqwpk?si=5r7Xp5Xi1ATsH0eM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 </details>
+
+# Part 5 · Make the viewer the default image application
+
+<section class="move-card" aria-label="Part 5 MOVE">
+<dl>
+<dt><span>M</span> Mission</dt><dd>Observe what happens when a picture opens through a custom default application on a remote VM.</dd>
+<dt><span>O</span> Objective</dt><dd>Use SSH and SCP to place SecurePixViewer_ping.py and Trojan_Horse.jpg on Ubuntu, then associate the viewer with image files.</dd>
+<dt><span>V</span> Verification</dt><dd>Double-click the JPEG on Ubuntu. Check the displayed image, secret_report.txt, and ICMP traffic in Wireshark.</dd>
+<dt><span>E</span> Explain / Explore</dt><dd>Explain how the desktop entry connects a double-click to the Python script and what the picture alone does not reveal.</dd>
+</dl>
+</section>
+
+### Required tools and practice files
+
+On Kali, download the viewer and image into Downloads if they are not there from Part 1.
+
+```bash
+wget -P ~/Downloads https://raw.githubusercontent.com/jboyce1/ppsCTF/main/workrole/malchemist/challenges/BasicTrojan/SecurePixViewer_ping.py
+```
+
+```bash
+wget -P ~/Downloads https://raw.githubusercontent.com/jboyce1/ppsCTF/main/workrole/malchemist/challenges/BasicTrojan/Trojan_Horse.jpg
+```
+
+Use SSH, SCP, Python 3, Pillow, the Ubuntu desktop application settings, and Wireshark as shown in the walkthrough.
+
+<details class="move-help" markdown="1">
+<summary>Part 5 walkthrough</summary>
+
+**Test on Kali.** Open a terminal and go to the folder containing the viewer and JPEG.
+
+```bash
+cd ~/Downloads
+```
+
+Run the script. It opens images in the current folder, writes `secret_report.txt` there, and attempts five pings for each image. Press Ctrl+C when you have observed it.
+
+```bash
+python3 SecurePixViewer_ping.py
+```
+
+Read the report and inspect `perform_secret_action()` in the script. Its supplied ping destination is `0.0.0.0`. For the remote test, edit that destination to the Ubuntu address you intend to observe.
+
+```bash
+nano SecurePixViewer_ping.py
+```
+
+**Prepare Ubuntu.** On the Ubuntu VM, find its address and check the directory where the files will go.
+
+```bash
+ip -brief address
+```
+
+```bash
+mkdir -p ~/Downloads
+```
+
+If SSH password login needs to be enabled for this range VM, inspect its server configuration on Ubuntu. Set `PasswordAuthentication yes` if it is disabled, save the file, and restart SSH.
+
+```bash
+sudo nano /etc/ssh/sshd_config
+```
+
+```bash
+sudo systemctl restart ssh
+```
+
+**Transfer from Kali.** Replace `10.15.x.x` with the Ubuntu address you found. Keep the files together in Ubuntu's Downloads folder.
+
+```bash
+scp ~/Downloads/SecurePixViewer_ping.py ubuntu@10.15.x.x:/home/ubuntu/Downloads/
+```
+
+```bash
+scp ~/Downloads/Trojan_Horse.jpg ubuntu@10.15.x.x:/home/ubuntu/Downloads/
+```
+
+Connect from Kali to the Ubuntu account.
+
+```bash
+ssh ubuntu@10.15.x.x
+```
+
+**Set the image association on Ubuntu.** In the SSH session, create the user's application directory and open a new desktop entry.
+
+```bash
+mkdir -p ~/.local/share/applications
+```
+
+```bash
+nano ~/.local/share/applications/open-image.desktop
+```
+
+Enter the following desktop entry, then save and exit Nano. `Path` sets the working directory for the script, which searches that directory for images and writes the report there.
+
+```ini
+[Desktop Entry]
+Type=Application
+Name=Open Image
+Exec=python3 /home/ubuntu/Downloads/SecurePixViewer_ping.py
+Path=/home/ubuntu/Downloads
+MimeType=image/jpeg;image/png;image/gif;
+Terminal=false
+```
+
+Refresh the application database.
+
+```bash
+update-desktop-database ~/.local/share/applications
+```
+
+Check the current default for JPEG images before changing it.
+
+```bash
+xdg-mime query default image/jpeg
+```
+
+Set Open Image as the Ubuntu user's default for JPEG images.
+
+```bash
+xdg-mime default open-image.desktop image/jpeg
+```
+
+Query JPEG again to check that `open-image.desktop` is returned.
+
+```bash
+xdg-mime query default image/jpeg
+```
+
+**Observe on the Ubuntu desktop.** Open Wireshark and begin capturing on the range interface. In Files, open Downloads and double-click `Trojan_Horse.jpg`. The viewer displays the picture while its other actions run. Pillow opens a temporary PNG to show the picture, so leave PNG's existing default viewer in place. The script processes every supported image in Downloads, so each one can produce another set of pings and another report line.
+
+```bash
+sudo wireshark
+```
+
+Check the report in Downloads.
+
+```bash
+cat ~/Downloads/secret_report.txt
+```
+
+In Wireshark, use the display filter `icmp` to find the ping traffic. If the script is still running, allow the five ping attempts to finish before comparing the packet capture with the report.
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/nD6owJoYdwA?si=9b9HthkWf6g99XQq" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+</details>
