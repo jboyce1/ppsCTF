@@ -356,3 +356,95 @@ In Wireshark, use the display filter `icmp` to find the ping traffic. If the scr
 <iframe width="560" height="315" src="https://www.youtube.com/embed/nD6owJoYdwA?si=9b9HthkWf6g99XQq" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 </details>
+
+# Part 6 · Explore what software can change
+
+Try these on the Ubuntu desktop in a local terminal. Run one command at a time and watch what changes. The [original lesson]({{ '/workrole/malchemist/MALchemist' | relative_url }}) has the earlier Part 6 scripts.
+
+### Open a page full screen
+
+Launch Firefox in kiosk mode. Close the window with Alt+F4 when you are done.
+
+```bash
+firefox --kiosk https://example.org
+```
+
+### Download an image and set the wallpaper
+
+Download the JPEG used in this lesson from the internet.
+
+```bash
+wget -P ~/Downloads https://raw.githubusercontent.com/jboyce1/ppsCTF/main/workrole/malchemist/challenges/BasicTrojan/Trojan_Horse.jpg
+```
+
+Set it as the light and dark wallpaper for the Ubuntu account.
+
+```bash
+gsettings set org.gnome.desktop.background picture-uri file:///home/ubuntu/Downloads/Trojan_Horse.jpg
+```
+
+```bash
+gsettings set org.gnome.desktop.background picture-uri-dark file:///home/ubuntu/Downloads/Trojan_Horse.jpg
+```
+
+Open **Settings → Appearance** to choose another wallpaper afterward.
+
+### Show a notification
+
+Install the notification command if it is missing.
+
+```bash
+sudo apt install libnotify-bin
+```
+
+```bash
+notify-send 'MALchemist' 'A program can put a message on your desktop.'
+```
+
+### Open a dialog
+
+Install Zenity if it is missing.
+
+```bash
+sudo apt install zenity
+```
+
+```bash
+zenity --info --title='A small surprise' --text='A script opened this window.'
+```
+
+### Make the computer talk
+
+Install the speech tool if it is missing.
+
+```bash
+sudo apt install espeak
+```
+
+```bash
+espeak 'Hello from the range computer'
+```
+
+### Change the appearance
+
+Try dark mode, then return to the default color scheme.
+
+```bash
+gsettings set org.gnome.desktop.interface color-scheme prefer-dark
+```
+
+```bash
+gsettings set org.gnome.desktop.interface color-scheme default
+```
+
+### Make text bigger
+
+Increase the desktop text size, then return it to normal.
+
+```bash
+gsettings set org.gnome.desktop.interface text-scaling-factor 1.25
+```
+
+```bash
+gsettings set org.gnome.desktop.interface text-scaling-factor 1.0
+```
