@@ -1,0 +1,212 @@
+---
+layout: move
+title: MALchemist
+---
+
+<p><strong>MOVE edition.</strong> <a href="{{ '/workrole/malchemist/MALchemist' | relative_url }}">Open the original lesson</a>.</p>
+
+# MALchemist
+
+<img src="{{ '/workrole/malchemist/images/Malchemist-header.jpg' | relative_url }}" alt="" style="max-width: 80%; height: auto;">
+
+# Part 1 · Capture the image viewer’s network activity
+
+<section class="move-card" aria-label="Part 1 MOVE">
+<dl>
+<dt><span>M</span> Mission</dt><dd>Observe network activity from software that should only display a local picture.</dd>
+<dt><span>O</span> Objective</dt><dd>Download and run SecurePixViewer_ping.py on Kali while Wireshark captures its traffic on Ubuntu.</dd>
+<dt><span>V</span> Verification</dt><dd>Save the capture as a .pcap file. The packet capture is your output.</dd>
+<dt><span>E</span> Explain / Explore</dt><dd>Describe what happened when the picture opened. How could packet size or timing encode a simple pattern? Can you recognize your pattern in the capture?</dd>
+</dl>
+</section>
+
+### Required tools and practice files
+
+On Kali, download the Python viewer and its test image.
+
+```bash
+wget -P ~/Downloads https://raw.githubusercontent.com/jboyce1/ppsCTF/main/workrole/malchemist/challenges/BasicTrojan/SecurePixViewer_ping.py
+```
+
+```bash
+wget -P ~/Downloads https://raw.githubusercontent.com/jboyce1/ppsCTF/main/workrole/malchemist/challenges/BasicTrojan/Trojan_Horse.jpg
+```
+
+The viewer uses Pillow. If needed on Kali, install it with
+
+```bash
+sudo apt install python3-pil
+```
+
+On Ubuntu, install Wireshark if needed.
+
+```bash
+sudo apt install wireshark
+```
+
+<details class="move-help" markdown="1">
+<summary>Part 1 walkthrough</summary>
+
+**On Ubuntu**, find the IPv4 address assigned to the range interface.
+
+```bash
+ip -brief address
+```
+
+Start Wireshark and double-click that interface to begin capturing.
+
+```bash
+sudo wireshark
+```
+
+**On Kali**, open the folder containing both downloads.
+
+```bash
+cd ~/Downloads
+```
+
+Open the viewer in the editor.
+
+```bash
+nano SecurePixViewer_ping.py
+```
+
+In the ping call, replace the destination `0.0.0.0` with your Ubuntu VM’s address. Save and exit. Run the viewer from Downloads so it finds the JPEG.
+
+```bash
+python3 SecurePixViewer_ping.py
+```
+
+**On Ubuntu**, enter this Wireshark display filter. Select an echo request and check its source, destination and data length.
+
+```text
+icmp
+```
+
+The script requests five pings per image with 555 data bytes each, pausing five seconds after each ping. For a second run, change the data size or pause on Kali. Keep the capture running and compare the two groups of requests. What change in the packets tells you where your second run began?
+
+Stop the capture. Choose **File → Save As**, select the **pcap** file type and save the file as `viewer.pcap`. Reopen it and check that the echo requests are present.
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/0waugi7-F9I?si=JkgGyEs7ieu3r4T9" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+</details>
+
+# Parts 2 and 3 · Inspect and change the viewer in IDLE
+
+<section class="move-card" aria-label="Parts 2 and 3 MOVE">
+<dl>
+<dt><span>M</span> Mission</dt><dd>Find the action that accompanies opening an image.</dd>
+<dt><span>O</span> Objective</dt><dd>Inspect aSecurePixViewer.txt in IDLE, predict its behavior and change it to perform a different local action.</dd>
+<dt><span>V</span> Verification</dt><dd>Run your edited copy and show what it does when an image opens.</dd>
+<dt><span>E</span> Explain / Explore</dt><dd>Which function did you change? What did you see that confirmed your prediction or made you revise it?</dd>
+</dl>
+</section>
+
+### Required tools and practice files
+
+On Kali, use IDLE with the Part 1 JPEG and Pillow. Download the viewer source and the module examples.
+
+```bash
+sudo apt install idle
+```
+
+```bash
+wget -P ~/Downloads https://raw.githubusercontent.com/jboyce1/ppsCTF/main/workrole/malchemist/challenges/BasicTrojan/aSecurePixViewer.txt
+```
+
+```bash
+wget -P ~/Downloads https://raw.githubusercontent.com/jboyce1/ppsCTF/main/workrole/malchemist/challenges/BasicTrojan/SecurePix_Modules.txt
+```
+
+<details class="move-help" markdown="1">
+<summary>Parts 2 and 3 walkthrough</summary>
+
+Open IDLE on Kali. Use **File → Open** and select `aSecurePixViewer.txt` from Downloads. Choose **All files** if the text file is hidden. Trace the calls from `main()` to `display_images_in_directory()`. Which filenames qualify, and what happens immediately after `img.show()`?
+
+Read `perform_secret_action()` and predict what the user will see. Use **File → Save As** to save a working copy as `aSecurePixViewer.py` beside the JPEG. Select **Run → Run Module** (F5). Compare what appears with your prediction.
+
+Open `SecurePix_Modules.txt` in another IDLE window to inspect the example actions. In your working copy, try replacing the popup in `perform_secret_action()` with a message printed to the IDLE Shell. The function is already called once for each image. Save, run again and look for your message in the Shell.
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/yjSL5aWEj5U?si=D2nFFnDkSlI3Pjnk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/f5k5oWXEfCY?si=Qlb_OXnaF29C_hGZ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/caXhiVwJrCk?si=TRP5FqA3yJvrcc5B" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+</details>
+
+# Part 4 · Monitor a remote process with psutil
+
+<section class="move-card" aria-label="Part 4 MOVE">
+<dl>
+<dt><span>M</span> Mission</dt><dd>Observe when Wireshark starts on your Ubuntu VM.</dd>
+<dt><span>O</span> Objective</dt><dd>Use SCP to copy the process monitor and SSH to run it on Ubuntu with X11 forwarding.</dd>
+<dt><span>V</span> Verification</dt><dd>Start Wireshark on Ubuntu and observe the monitor’s notification on Kali.</dd>
+<dt><span>E</span> Explain / Explore</dt><dd>Which computer runs the monitor, and why does the notification appear on the other computer?</dd>
+</dl>
+</section>
+
+### Required tools and practice files
+
+On Kali, download the process monitor.
+
+```bash
+wget -P ~/Downloads https://raw.githubusercontent.com/jboyce1/ppsCTF/main/workrole/malchemist/challenges/LogicBasedAction/wiresharkspy.py
+```
+
+The monitor uses psutil and Tkinter. Install them where needed on Kali and Ubuntu.
+
+```bash
+sudo apt install python3-psutil python3-tk
+```
+
+<details class="move-help" markdown="1">
+<summary>Part 4 walkthrough</summary>
+
+**On Kali**, close Wireshark if it is open. Start the monitor locally.
+
+```bash
+python3 ~/Downloads/wiresharkspy.py
+```
+
+Open Wireshark in a second Kali terminal. Dismiss the Lifeguard Alert, then stop the monitor with Ctrl+C in its terminal.
+
+```bash
+sudo wireshark
+```
+
+**On Ubuntu**, close Wireshark after Part 1. In a terminal, find the address for your SSH session.
+
+```bash
+ip -brief address
+```
+
+**On Kali**, replace `10.15.x.x` with that address in both commands below. Connect to Ubuntu with X11 forwarding.
+
+```bash
+ssh -X ubuntu@10.15.x.x
+```
+
+**In a separate Kali terminal**, copy the downloaded script to the Ubuntu desktop.
+
+```bash
+scp ~/Downloads/wiresharkspy.py ubuntu@10.15.x.x:/home/ubuntu/Desktop
+```
+
+**In the SSH session**, start the monitor.
+
+```bash
+python3 ~/Desktop/wiresharkspy.py
+```
+
+**On the Ubuntu desktop**, open Wireshark.
+
+```bash
+sudo wireshark
+```
+
+Look on Kali for the **Lifeguard Alert!** window. The monitor checks Ubuntu’s process names for Wireshark. X11 forwarding lets its dialog appear on Kali. Dismiss the dialog and use Ctrl+C in the SSH session to stop the monitor.
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/GjSZiXmqwpk?si=5r7Xp5Xi1ATsH0eM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+</details>
