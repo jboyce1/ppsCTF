@@ -157,7 +157,7 @@ wget -P ~/Downloads https://raw.githubusercontent.com/jboyce1/ppsCTF/main/workro
 The monitor uses psutil and Tkinter. Install them where needed on Kali and Ubuntu.
 
 ```bash
-sudo apt install python3-psutil python3-tk
+sudo apt update && sudo apt install python3-psutil python3-tk
 ```
 
 <details class="move-help" markdown="1">
@@ -175,6 +175,12 @@ Open Wireshark in a second Kali terminal. Dismiss the Lifeguard Alert, then stop
 sudo wireshark
 ```
 
+**On Ubuntu**, ensure that ssh passwordauthentication is turned on
+
+```bash
+sudo sed -i 's/^#\?PasswordAuthentication .*/PasswordAuthentication yes/' /etc/ssh/sshd_config && sudo systemctl restart ssh
+```
+
 **On Ubuntu**, close Wireshark after Part 1. In a terminal, find the address for your SSH session.
 
 ```bash
@@ -182,6 +188,17 @@ ip -brief address
 ```
 
 **On Kali**, replace `10.15.x.x` with that address in both commands below. Connect to Ubuntu with X11 forwarding.
+
+First ssh into the unbuntu box and run the following command to ensure x11 forwarding is configured correctly in the /etc/ssh/sshd_config 
+
+```bash
+ssh ubuntu@10.15.x.x
+```
+
+```bash
+sudo sed -i -E 's/^#?X11Forwarding .*/X11Forwarding yes/; s/^#?X11DisplayOffset .*/X11DisplayOffset 10/; s/^#?X11UseLocalhost .*/X11UseLocalhost yes/' /etc/ssh/sshd_config && sudo sshd -t && sudo systemctl restart ssh
+```
+Now ssh into ubuntu with X11 forwarding
 
 ```bash
 ssh -X ubuntu@10.15.x.x
@@ -193,7 +210,7 @@ ssh -X ubuntu@10.15.x.x
 scp ~/Downloads/wiresharkspy.py ubuntu@10.15.x.x:/home/ubuntu/Desktop
 ```
 
-**In the SSH session**, start the monitor.
+**In the SSH -X session**, start the monitor (you'll need to cd Desktop and ls to ensure the file is there).
 
 ```bash
 python3 ~/Desktop/wiresharkspy.py
@@ -202,7 +219,7 @@ python3 ~/Desktop/wiresharkspy.py
 **On the Ubuntu desktop**, open Wireshark.
 
 ```bash
-sudo wireshark
+wireshark
 ```
 
 Look on Kali for the **Lifeguard Alert!** window. The monitor checks Ubuntu’s process names for Wireshark. X11 forwarding lets its dialog appear on Kali. Dismiss the dialog and use Ctrl+C in the SSH session to stop the monitor.
@@ -245,6 +262,12 @@ Use SSH, SCP, Python 3, Pillow, the Ubuntu desktop application settings, and Wir
 cd ~/Downloads
 ```
 
+**On Kali** open wireshark and start capturing on eth0
+
+```bash
+sudo wireshark
+```
+
 Run the script. It opens images in the current folder, writes `secret_report.txt` there, and attempts five pings for each image. Press Ctrl+C when you have observed it.
 
 ```bash
@@ -259,15 +282,13 @@ nano SecurePixViewer_ping.py
 
 **Prepare Ubuntu.** On the Ubuntu VM, find its address and check the directory where the files will go.
 
-```bash
-ip -brief address
-```
+**On Ubuntu**, ensure that ssh passwordauthentication is turned on
 
 ```bash
-mkdir -p ~/Downloads
+sudo sed -i 's/^#\?PasswordAuthentication .*/PasswordAuthentication yes/' /etc/ssh/sshd_config && sudo systemctl restart ssh
 ```
 
-If SSH password login needs to be enabled for this range VM, inspect its server configuration on Ubuntu. Set `PasswordAuthentication yes` if it is disabled, save the file, and restart SSH.
+Or do it the old-fashioned way: Set `PasswordAuthentication yes` if it is disabled, save the file, and restart SSH.
 
 ```bash
 sudo nano /etc/ssh/sshd_config
