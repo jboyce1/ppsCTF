@@ -113,6 +113,11 @@ What you are doing is connecting to your local port 2222, which has an open ssh 
 
 go and find your flag
 
+<div style="text-align: center;">
+  <img src="{{ 'workrole/portalord/images/Telnet_and_reverse_SSH.png' | relative_url }}" alt="Portalord Logo" style="max-width: 80%; height: auto;">
+</div>
+
+
 # Part 2: Localhost ladders and Jumps
 
 In this situation, you are going to access a box that is only accessible from another box. Setting up portbinding from localhost to allows you to create tunnels. This could be due to your ip being specifically banned, the protocols you need to use are blocked, or the box you are on is just a 'jumpbox' into another network that you do not have access to. The Jump option is fast and the Ladder option is more versitile... pick your poison. 
@@ -158,6 +163,10 @@ scp -J ubuntu@allowedIP ubuntu@blockedIP:/directory/file.txt /directory/to/local
 </div> 
 
 This is great for a single jump, but does not chain back, cannot be combined with reverse ssh tunnels and cannot use proxychains
+
+<div style="text-align: center;">
+  <img src="{{ 'workrole/portalord/images/locahost_ladders_and_jumps.png' | relative_url }}" alt="Portalord Logo" style="max-width: 80%; height: auto;">
+</div>
 
 
 # Part 3: Remote wireshark capture through a ladder tunnel
@@ -262,16 +271,42 @@ now be sure that you can access the ubuntu@passauthno from ubuntu@passauthyes
 <iframe width="560" height="315" src="https://www.youtube.com/embed/vTfQjZIX1vw?si=WgX79sN9Av1Wstrk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
-https://youtu.be/vTfQjZIX1vw
+url to video above: https://youtu.be/vTfQjZIX1vw
 
 # Part 4b: Putting a public key on a target box
 Once you are inside of a box you can put your rsa_id.pub into the authorized_keys file. You can either do this using the ssh-copy-id command, as we did in part 4a or by echoing your command into their authorized_keys file. In this video we will also remove a users ssh access by deleting part of their key in the authorized_keys file. 
 
+
+Kali: check which public key was generated
+
+<div class="terminal">
+ls ~/.ssh/*.pub
+</div>
+
+- the video uses `id_ed25519.pub`
+- the `.pub` file is the public key. The matching `id_ed25519` file is the private key and stays on Kali.
+
+Ubuntu 2: check which keys can log in as `ubuntu`
+
+<div class="terminal">
+ssh-keygen -lf ~/.ssh/authorized_keys
+</div>
+
+- after the Kali public key is added, you should see its fingerprint alongside the original key from Ubuntu 1
+- each valid entry lets the holder of the matching private key log in as this user
+
+Test both connections in fresh terminals
+
+- after the Kali key is added, Kali can log in directly to Ubuntu 2 using its own key
+- after the Ubuntu 1 entry is damaged in the demo, Ubuntu 1 can no longer log in using that key. Kali still can.
+- when revoking a compromised key, remove its entire entry and test that the keys you intended to keep still work
+
+  
 <div style="text-align: center;">
 <iframe width="560" height="315" src="https://www.youtube.com/embed/Ip_7YqQa4BU?si=ZGNzYY9iyA7--_iI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
-https://youtu.be/Ip_7YqQa4BU
+url to video above: https://youtu.be/Ip_7YqQa4BU
 
 
 7. using proxychains4 to use local tools on remote networks.
