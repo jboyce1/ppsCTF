@@ -85,7 +85,8 @@ sudo apt update && sudo apt install telnetd -y && sudo apt install openbsd-inetd
 ## On the attacker-box
 Install telnet if needed:
 <div class="terminal">
-sudo apt update && sudo apt install telnet -y
+sudo apt update && sudo apt install telnet -y && sudo apt install inetutils-telnet
+command -v telnet
 </div>   
 
 Turn on your ability to reverse ssh with a password:
