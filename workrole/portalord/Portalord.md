@@ -85,7 +85,15 @@ sudo apt update && sudo apt install telnetd -y && sudo apt install openbsd-inetd
 ## On the attacker-box
 Install telnet if needed:
 <div class="terminal">
-sudo apt update && sudo apt install telnet -y && sudo apt install inetutils-telnet
+sudo apt update
+</div>
+<div class="terminal">
+sudo apt install telnet -y
+</div>
+<div class="terminal">
+sudo apt install inetutils-telnet
+</div>
+<div class="terminal">
 command -v telnet
 </div>   
 

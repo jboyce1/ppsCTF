@@ -76,7 +76,7 @@ title: pps{CyberTechniquesFest}
     <a class="class-card" href="{{ '/workrole/msdisin/MsDisin-move' | relative_url }}"><span class="eyebrow">Host</span><strong>MsDisin</strong><span>Open lesson →</span></a>
     <a class="class-card" href="{{ '/workrole/langeist/LANgeist-move' | relative_url }}"><span class="eyebrow">Network</span><strong>LANgeist</strong><span>Open lesson →</span></a>
     <a class="class-card" href="{{ '/workrole/malchemist/MALchemist-move' | relative_url }}"><span class="eyebrow">Host</span><strong>MALchemist</strong><span>Open lesson →</span></a>
-    <a class="class-card" href="{{ '/workrole/portalord/Portalord' | relative_url }}"><span class="eyebrow">Network</span><strong>Portalord</strong><span>Open lesson →</span></a>
+    <a class="class-card" href="{{ '/workrole/portalord/Portalord-move' | relative_url }}"><span class="eyebrow">Network</span><strong>Portalord</strong><span>Open lesson →</span></a>
     <a class="class-card" href="{{ '/workrole/8ball/8ball' | relative_url }}"><span class="eyebrow">Host</span><strong>8ball</strong><span>Open lesson →</span></a>
     <a class="class-card" href="{{ '/workrole/cyberus/cyberus' | relative_url }}"><span class="eyebrow">Host</span><strong>Cyberus</strong><span>Open lesson →</span></a>
   </div>
