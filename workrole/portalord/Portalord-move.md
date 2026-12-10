@@ -7,12 +7,14 @@ title: Portalord
 
 # Portalord
 
-<section class="move-card" aria-label="Portalord MOVE">
+# Part 1 · Reverse SSH through a blocked port
+
+<section class="move-card" aria-label="Part 1 MOVE">
 <dl>
-<dt><span>M</span> Mission</dt><dd>SSH into Ubuntu while its firewall blocks direct access to port 22 and SSH password authentication remains on.</dd>
-<dt><span>O</span> Objective</dt><dd>Use Telnet access to establish a reverse SSH tunnel and sign in as the Ubuntu user.</dd>
-<dt><span>V</span> Verification</dt><dd>Show the SSH session reached through the reverse tunnel with <code>ssh -p 2222 ubuntu@localhost</code>.</dd>
-<dt><span>E</span> Explain / Expand / Explore</dt><dd>Explain how the Telnet entry point and reverse SSH tunnel work together. Explore how localhost ladders or SSH keys could extend the route.</dd>
+<dt><span>M</span> Mission</dt><dd>SSH into Ubuntu when its firewall blocks direct access to port 22.</dd>
+<dt><span>O</span> Objective</dt><dd>Enter through Telnet, establish a reverse SSH tunnel, and sign in as the Ubuntu user.</dd>
+<dt><span>V</span> Validation</dt><dd>Reach the Ubuntu SSH session through <code>ssh -p 2222 ubuntu@localhost</code> and find the flag.</dd>
+<dt><span>E</span> Explain / Expand / Explore</dt><dd>How does the Telnet entry point let the reverse SSH tunnel reach a port blocked from outside?</dd>
 </dl>
 </section>
 
@@ -31,7 +33,7 @@ sudo apt install inetutils-telnet
 ```
 
 <details class="move-help" markdown="1">
-<summary>Original walkthrough</summary>
+<summary>Part 1 walkthrough</summary>
 
 # Portalord    
 
@@ -157,6 +159,26 @@ go and find your flag
 </div>
 
 
+
+</details>
+
+# Part 2 · Localhost ladders and jumps
+
+<section class="move-card" aria-label="Part 2 MOVE">
+<dl>
+<dt><span>M</span> Mission</dt><dd>Reach an Ubuntu box that blocks direct access from Kali.</dd>
+<dt><span>O</span> Objective</dt><dd>Use the allowed Ubuntu box as a path to the blocked box with a localhost ladder or SSH jump.</dd>
+<dt><span>V</span> Validation</dt><dd>Show an SSH session on the blocked box through local port 2224 or the jump connection.</dd>
+<dt><span>E</span> Explain / Expand / Explore</dt><dd>How does the allowed box carry the connection to the blocked box?</dd>
+</dl>
+</section>
+
+### Required tools and practice files
+
+Use SSH on Kali and OpenSSH and UFW on the two Ubuntu boxes.
+
+<details class="move-help" markdown="1">
+<summary>Part 2 walkthrough</summary>
 # Part 2: Localhost ladders and Jumps
 
 In this situation, you are going to access a box that is only accessible from another box. Setting up portbinding from localhost to allows you to create tunnels. This could be due to your ip being specifically banned, the protocols you need to use are blocked, or the box you are on is just a 'jumpbox' into another network that you do not have access to. The Jump option is fast and the Ladder option is more versitile... pick your poison. 
@@ -208,6 +230,30 @@ This is great for a single jump, but does not chain back, cannot be combined wit
 </div>
 
 
+
+</details>
+
+# Part 3 · Remote Wireshark capture through a ladder
+
+<section class="move-card" aria-label="Part 3 MOVE">
+<dl>
+<dt><span>M</span> Mission</dt><dd>Observe traffic on an Ubuntu box that Kali cannot reach directly.</dd>
+<dt><span>O</span> Objective</dt><dd>Build the ladder tunnel and use a remote tcpdump capture with Wireshark on Kali.</dd>
+<dt><span>V</span> Validation</dt><dd>Show the remote Ubuntu traffic appearing in Wireshark on Kali.</dd>
+<dt><span>E</span> Explain / Expand / Explore</dt><dd>How does the capture travel from the remote box to Wireshark?</dd>
+</dl>
+</section>
+
+### Required tools and practice files
+
+Use Wireshark and SSH on Kali and tcpdump and OpenSSH on the remote Ubuntu box. If tcpdump is needed on Ubuntu, install it with:
+
+```bash
+sudo apt install tcpdump
+```
+
+<details class="move-help" markdown="1">
+<summary>Part 3 walkthrough</summary>
 # Part 3: Remote wireshark capture through a ladder tunnel
 Combining mkfifo wireshark capture to remote capture from chain we will be able to monitor traffic on a device that we do not have direct access to.
 
@@ -254,6 +300,26 @@ ssh -p 3302 ubuntu@localhost “sudo tcpdump -s 0 -U -n -w - -i ens5 not port 22
 
 from your kali, ping the ip address to see if you are indeed capturing the its local traffic.
 
+
+</details>
+
+# Part 4 · SSH key trust
+
+<section class="move-card" aria-label="Part 4 MOVE">
+<dl>
+<dt><span>M</span> Mission</dt><dd>Access Ubuntu 2 through a trusted SSH key after password authentication is turned off.</dd>
+<dt><span>O</span> Objective</dt><dd>Create a key on Ubuntu 1, share its public key with Ubuntu 2, and explore adding Kali’s public key.</dd>
+<dt><span>V</span> Validation</dt><dd>Show that Ubuntu 1 can still connect to Ubuntu 2 with its key after password authentication is disabled.</dd>
+<dt><span>E</span> Explain / Expand / Explore</dt><dd>Which public keys in Ubuntu 2’s authorized_keys file allow their matching private keys to sign in?</dd>
+</dl>
+</section>
+
+### Required tools and practice files
+
+Use ssh-keygen and ssh-copy-id on Ubuntu 1, and SSH on Kali and Ubuntu 2.
+
+<details class="move-help" markdown="1">
+<summary>Part 4 walkthrough</summary>
 # Part 4a: Exploiting trusted relationships with ssh-keygen
 
 Using an ssh-keygen to allow for access to device  
