@@ -22,15 +22,15 @@ Use the Ubuntu address Boyce gives you in place of `10.15.x.x`. Start each round
 
 Open a terminal in `/home/ubuntu/Desktop` on the classroom VM. Both options create the five folders here and enable password authentication for SSH and SCP. Use the class share only on the isolated range.
 
-**Option 1 · Miniserve and SSH**
+**Option 1 · Miniserve**
 
 This installs miniserve for the current user on x86-64 Ubuntu. Anyone who can reach port 8080 can browse the current directory, download, upload and create folders. Keep only class material here. Leave the terminal open and press Ctrl+C to stop miniserve.
 
 ~~~bash
-mkdir -p part_1+2 part_3+4 part_5+6ab steggy_challenge practice+explore && sudo sed -i 's/^#\?PasswordAuthentication .*/PasswordAuthentication yes/' /etc/ssh/sshd_config && sudo systemctl restart ssh && mkdir -p ~/.local/bin && wget -O ~/.local/bin/miniserve https://github.com/svenstaro/miniserve/releases/download/v0.35.0/miniserve-0.35.0-x86_64-unknown-linux-musl && chmod +x ~/.local/bin/miniserve && ~/.local/bin/miniserve . -p 8080 --upload-files --mkdir
+mkdir -p part_1+2 part_3+4 part_5+6ab steggy_challenge practice+explore && mkdir -p ~/.local/bin && wget -O ~/.local/bin/miniserve https://github.com/svenstaro/miniserve/releases/download/v0.35.0/miniserve-0.35.0-x86_64-unknown-linux-musl && chmod +x ~/.local/bin/miniserve && ~/.local/bin/miniserve . -p 8080 --upload-files --mkdir
 ~~~
 
-**Option 2 · SSH and SCP only**
+**Option 2 · SSH and SCP**
 
 ~~~bash
 mkdir -p part_1+2 part_3+4 part_5+6ab steggy_challenge practice+explore && sudo sed -i 's/^#\?PasswordAuthentication .*/PasswordAuthentication yes/' /etc/ssh/sshd_config && sudo systemctl restart ssh
