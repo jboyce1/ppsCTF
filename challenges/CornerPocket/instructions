@@ -15,50 +15,73 @@ use teams to achieve challenges that require groupwork and different skillsets
 Workroles to review before the match:  
 SSHerlock 
 8ball 
-Set up for the Challenge:
 
-Box 1:
-wget https://raw.githubusercontent.com/jboyce1/ppsCTF/main/challenges/CornerPocket/cp1.zip
-unzip CornerPocket1.zip
-sudo sed -i 's/^#\?PasswordAuthentication .*/PasswordAuthentication yes/' /etc/ssh/sshd_config && sudo systemctl restart ssh
+Corner Pocket instructor setup
+==============================
 
+Use three fresh, isolated Ubuntu range VMs. Everyone starts on the same Box 1.
+Only give students the Box 1 address and its existing shared account login.
+Keep this guide, the launcher and the other two consoles instructor-only.
 
-Box 2:
+    Box 3  --ping-->  Box 2  --ping-->  Box 1
 
-adduser <choose from below>
+Use deploy.py for all three boxes. Skip the older cp2_deploy.py and
+cp3_deploy.py scripts. They change the ubuntu password. This launcher
+leaves existing passwords alone and enables SSH password login for the
+selected account on each VM. It needs Python 3 and the SSH server.
 
-stjones8
-stmiller4
-stbrown8
+On each VM
+----------
 
-password:
-Y0uf0undm3B@!
-P@ssw0rd!
-Secur1ty!
-Cha1nL0ck!
-H@ckM3N0w!
-Saf3Guard!
-K33p0ut!
-Pr0t3ct!
-F0rtR3ss!
-Gu@rd1@n!
-LockD0wn!
+After deploy.py is published, download it from the instructor console.
+For a local test with the working copy, use the same file at /root/deploy.py.
 
-su <user>
-password <password>
+```bash
+sudo wget -O /root/deploy.py https://raw.githubusercontent.com/jboyce1/ppsCTF/main/challenges/CornerPocket/deploy.py
+```
 
-cd ~/
-wget https://raw.githubusercontent.com/jboyce1/ppsCTF/main/challenges/CornerPocket/cp2.zip
-unzip CornerPocket2.zip
-sudo sed -i 's/^#\?PasswordAuthentication .*/PasswordAuthentication yes/' /etc/ssh/sshd_config && sudo systemctl restart ssh
+Run the same command on each VM, starting with Box 1.
 
-box 3:
-sudo sed -i 's/^#\?PasswordAuthentication .*/PasswordAuthentication yes/' /etc/ssh/sshd_config && sudo systemctl restart ssh
-adduser rogerdodger
-Password J@ney8aby
+```bash
+sudo python3 /root/deploy.py
+```
 
-su rogerdodger
+Choose this VM's box number. If several IP addresses appear, select
+the number beside this VM's range address.
 
-wget https://raw.githubusercontent.com/jboyce1/ppsCTF/main/challenges/CornerPocket/CornerPocket3.zip
-unzip CornerPocket3.zip
+1. Box 1 — Enter the existing shared username. The password stays
+   unchanged. Copy the IP from the summary for Box 2.
+2. Box 2 — Enter Box 1's IP. Record the random login from the terminal
+   and copy this VM's IP for Box 3.
+3. Box 3 — Enter Box 2's IP. Record the login exactly as printed.
+   The password begins with a lowercase j, as in LetterFromCam.txt.
 
+Each summary shows the IP, login, SSH command and file location.
+Boxes 2 and 3 check for one reply, then ping quietly so the summary
+stays visible. The status file does not store passwords.
+
+Expected files
+--------------
+
+Box 1 has eight files in AirBnB_MexWarStreets. Files 4.jpg and 5.jpg
+are ZIPs in cp1.zip, so an image viewer will not open all eight files.
+Box 2 has both letters, happilymarried.txt and lakehouse Images on the
+Desktop from cp2.zip. Box 3 has five images and CornerPocketMachine3.zip
+in Desktop/Machine Level 3 from CornerPocket3.zip.
+
+Before giving out Box 1
+-----------------------
+
+Check the shared login from the student environment. Verify the other
+two logins using the instructor console output and confirm that each
+account can read its files. Leave both ping terminals running for the
+challenge. Ctrl+C stops the ping without removing the setup.
+
+If setup reports that it already started, check the status on that VM.
+
+```bash
+sudo cat /var/lib/cornerpocket/status
+```
+
+“Setting up” means setup did not finish or is still running. “Ready”
+means file and account setup finished. Check ping replies separately.
