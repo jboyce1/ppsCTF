@@ -37,7 +37,7 @@ After deploy.py is published, download it from the instructor console.
 For a local test with the working copy, use the same file at /root/deploy.py.
 
 ```bash
-sudo wget -O /root/deploy.py https://raw.githubusercontent.com/jboyce1/ppsCTF/main/challenges/CornerPocket/deploy.py
+sudo wget -O /root/deploy.py https://raw.githubusercontent.com/jboyce1/ppsCTF/main/challenges/CornerPocket/deploy.py && sudo python3 /root/deploy.py
 ```
 
 Run the same command on each VM, starting with Box 1.
